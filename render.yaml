@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: telegram-mining-app
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node backend/server.js
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: BSC_RPC_URL
+        value: https://bsc-dataseed.binance.org/
+      - key: ADMIN_SECRET
+        value: change_this_secret
