@@ -1,11 +1,8 @@
 {
-  "name": "telegram-mining-backend",
+  "name": "telegram-mining-app-root",
   "version": "1.0.0",
-  "description": "Node.js + Express backend for Telegram Mini App Tap-to-Mine with manual withdrawals and BSC verification",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js"
-  },
+  "description": "Telegram Mini App Root Package for Vercel",
+  "main": "backend/server.js",
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
