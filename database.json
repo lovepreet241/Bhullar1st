@@ -1,0 +1,24 @@
+{
+  "app_settings": {
+    "depositEnabled": false,
+    "depositStartAt": null,
+    "depositAmount": 5,
+    "depositWalletAddress": "0x71C...AdminWalletExample",
+    "withdrawEnabled": false,
+    "withdrawStartAt": null,
+    "minWithdrawUsdt": 1,
+    "requiredBnbFee": "0.0001",
+    "withdrawMode": "direct_manual",
+    "withdrawErrorEnabled": false,
+    "customMessages": {
+      "depositHiddenMsg": "Deposit section is currently unavailable.",
+      "withdrawLockedMsg": "Withdrawals will open soon.",
+      "depositRequiredMsg": "Please complete the deposit first to unlock withdrawals.",
+      "manualApprovalMsg": "Your withdrawal request has been submitted and is pending manual approval.",
+      "withdrawErrorMsg": "Withdrawal failed due to a temporary network/system error. Please try again later."
+    }
+  },
+  "users": {},
+  "usedTxHashes": [],
+  "withdrawals": []
+}

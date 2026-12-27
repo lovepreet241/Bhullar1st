@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telegram Tap-to-Mine Mini App</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div id="app" class="app-container">
+    <!-- Top Header Bar -->
+    <header class="app-header">
+      <div class="user-info">
+        <span id="username" class="username">Miner</span>
+        <span class="badge">BSC Web3</span>
+      </div>
+      <div class="balance-display">
+        <span id="balance">0.0000</span> <small>USDT</small>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- MINE TAB -->
+      <section id="tab-mine" class="tab-section active">
+        <div class="mining-stats">
+          <div class="stat-card">
+            <span>Total Mined</span>
+            <strong id="total-mined">0.0000 USDT</strong>
+          </div>
+          <div class="stat-card">
+            <span>Energy</span>
+            <strong id="energy-text">1000 / 1000</strong>
+          </div>
+        </div>
+
+        <div class="energy-bar-container">
+          <div id="energy-bar" class="energy-bar" style="width: 100%;"></div>
+        </div>
+
+        <div class="tap-container">
+          <button id="tap-btn" class="tap-circle">
+            <div class="coin-icon">🪙</div>
+            <span>TAP TO MINE</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- DEPOSIT TAB -->
+      <section id="tab-deposit" class="tab-section">
+        <div class="card">
+          <h2>Deposit Funds</h2>
+          <p id="deposit-hidden-msg" class="notice-msg" style="display:none;"></p>
+          <div id="deposit-active-content">
+            <p>Deposit <strong id="deposit-amount-val">5</strong> USDT to activate or fund your account.</p>
+            
+            <div class="form-group">
+              <label>Receiving Wallet Address:</label>
+              <div class="copy-row">
+                <input type="text" id="deposit-wallet-input" readonly value="">
+                <button id="copy-wallet-btn" class="btn-secondary">Copy</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="deposit-tx-input">Transaction Hash (txHash):</label>
+              <input type="text" id="deposit-tx-input" placeholder="0x...">
+            </div>
+
+            <button id="confirm-deposit-btn" class="btn-primary">Confirm Deposit</button>
+            <div id="deposit-status-msg" class="status-msg"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WITHDRAW TAB -->
+      <section id="tab-withdraw" class="tab-section">
+        <div class="card">
+          <h2>Withdraw Funds</h2>
+          <p id="withdraw-locked-msg" class="notice-msg" style="display:none;"></p>
+          
+          <div id="withdraw-active-content">
+            <div class="form-group">
+              <label for="withdraw-wallet-input">Destination Wallet Address:</label>
+              <input type="text" id="withdraw-wallet-input" placeholder="0x...">
+            </div>
+
+            <div class="form-group">
+              <label for="withdraw-amount-input">Amount (USDT):</label>
+              <input type="number" id="withdraw-amount-input" step="0.01" min="1" placeholder="1.0">
+              <small id="min-withdraw-hint">Minimum: 1 USDT</small>
+            </div>
+
+            <div id="fee-section" class="form-group" style="display:none;">
+              <label for="fee-tx-input">Required BNB Fee TxHash (<span id="required-fee-val">0.0001</span> BNB):</label>
+              <p class="fee-hint">Send BNB fee to deposit address before submitting withdrawal.</p>
+              <input type="text" id="fee-tx-input" placeholder="0x... (Fee TxHash)">
+            </div>
+
+            <button id="request-withdraw-btn" class="btn-primary">Request Withdrawal</button>
+            <div id="withdraw-status-msg" class="status-msg"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="mine">
+        <span>⛏️</span>
+        <span>Mine</span>
+      </button>
+      <button class="nav-btn" data-tab="deposit" id="nav-deposit-btn">
+        <span>💳</span>
+        <span>Deposit</span>
+      </button>
+      <button class="nav-btn" data-tab="withdraw">
+        <span>📤</span>
+        <span>Withdraw</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
