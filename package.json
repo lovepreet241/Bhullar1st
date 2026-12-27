@@ -1,8 +1,11 @@
 {
   "name": "telegram-mining-app-root",
   "version": "1.0.0",
-  "description": "Telegram Mini App Root Package for Vercel",
+  "description": "Telegram Mini App Root Package for Render",
   "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
