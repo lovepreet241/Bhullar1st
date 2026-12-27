@@ -364,3 +364,12 @@ app.listen(PORT, () => {
 
   res.json({ success: true, balance: user.balance, energy: user.energy, totalMined: user.totalMined });
 });
+
+
+module.exports = app;
+
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Telegram Mining App backend running on port ${PORT}`);
+  });
+}
